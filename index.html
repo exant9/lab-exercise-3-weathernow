@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherNow - Real-Time Weather Dashboard</title>
+
+  <!-- CSS file -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- jQuery CDN: required for the local time API part -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <p class="eyebrow">Real-Time Weather Dashboard</p>
+        <h1>WeatherNow</h1>
+        <p class="subtitle">
+          Search any city and view current weather, local time, and 7-day forecast.
+        </p>
+      </div>
+
+      <div class="unit-toggle">
+        <span>Unit</span>
+        <button id="unitToggleBtn" type="button">°C</button>
+      </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <form id="weatherForm" class="search-box">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Enter city name, e.g. Johor Bahru"
+          autocomplete="off"
+        />
+        <button type="submit" id="searchBtn">Search</button>
+      </form>
+
+      <p id="validationMessage" class="validation-message"></p>
+
+      <div class="recent-searches">
+        <p>Recent searches:</p>
+        <div id="recentSearches" class="chips">
+          <!-- Recent city chips will appear here using JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Error Banner -->
+    <section id="errorBanner" class="error-banner hidden">
+      <div>
+        <strong>Something went wrong</strong>
+        <p id="errorMessage">Unable to load weather data.</p>
+      </div>
+      <button id="retryBtn" type="button">Retry</button>
+    </section>
+
+    <!-- Main Weather Content -->
+    <main class="dashboard">
+      <!-- Current Weather Card -->
+      <section class="current-weather-card">
+        <div class="card-header">
+          <div>
+            <p class="label">Current Weather</p>
+            <h2 id="cityName" class="skeleton">City Name</h2>
+          </div>
+          <div id="weatherIcon" class="weather-icon skeleton">⛅</div>
+        </div>
+
+        <div class="temperature-row">
+          <h3 id="temperature" class="temperature skeleton">--°C</h3>
+          <p id="weatherDescription" class="description skeleton">
+            Weather description
+          </p>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-item">
+            <span class="detail-label">Humidity</span>
+            <strong id="humidity" class="skeleton">--%</strong>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Wind Speed</span>
+            <strong id="windSpeed" class="skeleton">-- km/h</strong>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Local Time</span>
+            <strong id="localTime" class="skeleton">--:--</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Forecast Section -->
+      <section class="forecast-section">
+        <div class="section-title">
+          <p class="label">Forecast</p>
+          <h2>7-Day Forecast</h2>
+        </div>
+
+        <div id="forecastGrid" class="forecast-grid">
+          <article class="forecast-card">
+            <p id="day0" class="forecast-day skeleton">Day</p>
+            <div id="icon0" class="forecast-icon skeleton">☁️</div>
+            <p id="temp0" class="forecast-temp skeleton">--° / --°</p>
+          </article>
+
+          <article class="forecast-card">
+            <p id="day1" class="forecast-day skeleton">Day</p>
+            <div id="icon1" class="forecast-icon skeleton">☁️</div>
+            <p id="temp1" class="forecast-temp skeleton">--° / --°</p>
+          </article>
+
+          <article class="forecast-card">
+            <p id="day2" class="forecast-day skeleton">Day</p>
+            <div id="icon2" class="forecast-icon skeleton">☁️</div>
+            <p id="temp2" class="forecast-temp skeleton">--° / --°</p>
+          </article>
+
+          <article class="forecast-card">
+            <p id="day3" class="forecast-day skeleton">Day</p>
+            <div id="icon3" class="forecast-icon skeleton">☁️</div>
+            <p id="temp3" class="forecast-temp skeleton">--° / --°</p>
+          </article>
+
+          <article class="forecast-card">
+            <p id="day4" class="forecast-day skeleton">Day</p>
+            <div id="icon4" class="forecast-icon skeleton">☁️</div>
+            <p id="temp4" class="forecast-temp skeleton">--° / --°</p>
+          </article>
+
+          <article class="forecast-card">
+            <p id="day5" class="forecast-day skeleton">Day</p>
+            <div id="icon5" class="forecast-icon skeleton">☁️</div>
+            <p id="temp5" class="forecast-temp skeleton">--° / --°</p>
+          </article>
+
+          <article class="forecast-card">
+            <p id="day6" class="forecast-day skeleton">Day</p>
+            <div id="icon6" class="forecast-icon skeleton">☁️</div>
+            <p id="temp6" class="forecast-temp skeleton">--° / --°</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Small status text -->
+    <footer class="footer">
+      <p id="statusText">Type a city name to start.</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
